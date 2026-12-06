@@ -44,30 +44,51 @@ body {
   display: flex;
   align-items: center;
   width: max-content;
-  gap: clamp(8rem, 22vw, 16rem);
-  transform: translateY(-50%) translateX(-50%);
+  /* translate3d keeps the run on the compositor so mobile doesn't hold the first frame */
+  transform: translate3d(-50%, -50%, 0);
   animation: horse-gallop 28s linear infinite;
 }
 
 .horse-run__img {
   display: block;
-  height: 2.25rem;
-  width: auto;
+  /* sprite is the horse only; old GIF box was 2.25rem including empty padding */
+  height: calc(2.25rem * 559 / 767);
+  aspect-ratio: 968 / 559;
   flex-shrink: 0;
-  /* knock out the GIF's black background on white */
-  mix-blend-mode: multiply;
+  overflow: hidden;
+  /* trailing margin is part of the width so -50% lands on a horse, not mid-gap */
+  margin-right: clamp(8rem, 22vw, 16rem);
 }
 
-/* duplicated strip: animate second half → first half for a seamless loop */
+.horse-run__sprite {
+  display: block;
+  height: 100%;
+  width: calc(15 * 100%);
+  background: url("horse-sprite.webp?v=1") 0 0 / 100% 100% no-repeat;
+  animation: horse-legs 1.5s steps(15) infinite;
+  will-change: transform;
+}
+
+/* duplicated strip: second half → first half. Each horse includes its trailing gap. */
 @keyframes horse-gallop {
-  from { transform: translateY(-50%) translateX(-50%); }
-  to { transform: translateY(-50%) translateX(0); }
+  from { transform: translate3d(-50%, -50%, 0); }
+  to { transform: translate3d(0, -50%, 0); }
+}
+
+/* one frame per step; -100% is the loop point, not a held empty frame */
+@keyframes horse-legs {
+  to { transform: translate3d(-100%, 0, 0); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .horse-run__pack {
     animation: none;
-    transform: translateY(-50%) translateX(0);
+    transform: translate3d(0, -50%, 0);
+  }
+
+  .horse-run__sprite {
+    animation: none;
+    will-change: auto;
   }
 }
 
@@ -357,13 +378,24 @@ a {
   margin-top: 0;
 }
 
-.photo-caption {
-  display: block;
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 0.25rem;
+.photo-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-top: 0.3rem;
+  font-size: 0.6875rem;
   line-height: 1.3;
-  text-align: left;
+  color: var(--muted);
+}
+
+.photo-meta__place {
+  min-width: 0;
+}
+
+.photo-meta__year {
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
 }
 
 .photo-thumb {
@@ -419,35 +451,50 @@ a {
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: auto;
-  overscroll-behavior: contain;
-  cursor: default;
-  touch-action: pan-x pan-y;
+  overflow: hidden;
+  touch-action: none;
   user-select: none;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 2rem;
-  box-sizing: border-box;
 }
 
-.lightbox-stage.is-dragging {
-  cursor: default;
+.lightbox-stage.is-dragging,
+.lightbox-stage.is-dragging #lightbox-image {
+  cursor: grabbing;
 }
 
 #lightbox-image {
   display: block;
-  flex-shrink: 0;
   max-width: none;
   max-height: none;
   width: auto;
   height: auto;
-  cursor: default;
-  transform: none;
+  cursor: zoom-in;
+  transform-origin: center center;
 }
 
-#lightbox-image.is-animating {
-  transition: width 0.22s ease, height 0.22s ease;
+.lightbox.is-zoomed #lightbox-image {
+  cursor: grab;
+}
+
+.lightbox-caption {
+  position: fixed;
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: max(0.85rem, env(safe-area-inset-bottom));
+  z-index: 2011;
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--muted);
+  pointer-events: none;
+}
+
+.lightbox-caption[hidden],
+.lightbox.is-zoomed .lightbox-caption {
+  display: none;
 }
 
 .close-lightbox {
@@ -495,9 +542,6 @@ a {
     opacity: 1;
   }
 
-  .lightbox-stage {
-    touch-action: none;
-  }
 }
 
 .photo-grid--small {
@@ -638,10 +682,6 @@ a {
   .photo-grid--small {
     grid-template-columns: repeat(3, 1fr);
     gap: 2px;
-  }
-
-  .lightbox-stage {
-    padding: 3.5rem 0.5rem 2rem;
   }
 }
 

@@ -1,7 +1,7 @@
-// Gallery structure for "all" view - supports sections and captions
-// Use { section: 'Title' } for section headers
-// Use { file: 'name.jpg', caption: 'Optional caption' } for photos
-// Most recent photos from latest photo PRs (shown first on "all")
+// Gallery structure for "all" view
+// { section: 'Title' } for section headers
+// { file, place, year } — place is the state, or the country when it isn't in the US
+// Shown as "New York · 2026". Leave place and year off until labeled.
 const NEWEST = [
   '000098000008nyc.jpg',  // Manhattan skyline through fence
   '000098000005nyc.jpg',  // Verrazzano bridge / shoreline
@@ -18,84 +18,84 @@ const FEATURED = [
 
 const GALLERY = [
   { section: 'New York City' },
-  { file: '000098000008nyc.jpg' },
-  { file: '000098000005nyc.jpg' },
-  { file: '000118940023nyc.jpg' },
-  { file: 'R0000657nyc.jpg' },
+  { file: '000098000008nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000098000005nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000118940023nyc.jpg', place: 'New York', year: 2026 },
+  { file: 'R0000657nyc.jpg', place: 'New York', year: 2026 },
   { file: 'newyorkcity2nyc.jpg' },
-  { file: '000095240011nyc.jpg' },
-  { file: '000112070005nyc.jpg' },
-  { file: '000194430004nyc.jpg' },
-  { file: '000194430021nyc.jpg' },
-  { file: '000194430024nyc.jpg' },
-  { file: 'R0000663nyc.jpg' },
-  { file: 'R0000680nyc.jpg' },
-  { file: 'R0000751nyc.jpg' },
-  { file: 'R0000759nyc.jpg' },
-  { file: '000309850010nyc.jpg' },
-  { file: '000309850019nyc.jpg' },
+  { file: '000095240011nyc.jpg', place: 'New York', year: 2025 },
+  { file: '000112070005nyc.jpg', place: 'New York', year: 2025 },
+  { file: '000194430004nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000194430021nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000194430024nyc.jpg', place: 'New York', year: 2026 },
+  { file: 'R0000663nyc.jpg', place: 'New York', year: 2026 },
+  { file: 'R0000680nyc.jpg', place: 'New York', year: 2026 },
+  { file: 'R0000751nyc.jpg', place: 'New York', year: 2026 },
+  { file: 'R0000759nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000309850010nyc.jpg', place: 'New York', year: 2026 },
+  { file: '000309850019nyc.jpg', place: 'New York', year: 2026 },
 
   { section: 'Road Trip' },
-  { file: '3771AA011Aroa.jpg' },
-  { file: '000112080011roa.jpg' },
-  { file: '3793AA006roa.jpg' },
-  { file: '3793AA013roa.jpg' },
-  { file: '3793AA015roa.jpg' },
-  { file: '3793AA016roa.jpg' },
+  { file: '3771AA011Aroa.jpg', place: 'Maine', year: 2024 },
+  { file: '000112080011roa.jpg', place: 'Illinois', year: 2025 },
+  { file: '3793AA006roa.jpg', place: 'Wyoming', year: 2025 },
+  { file: '3793AA013roa.jpg', place: 'Wyoming', year: 2025 },
+  { file: '3793AA015roa.jpg', place: 'Wyoming', year: 2025 },
+  { file: '3793AA016roa.jpg', year: 2025 },
   { file: '3793AA017roa.jpg' },
-  { file: '3793AA023roa.jpg' },
-  { file: '3793AA024roa.jpg' },
-  { file: '3793AA025roa.jpg' },
-  { file: '3770AA004roa.jpg' },
-  { file: '3770AA006roa.jpg' },
-  { file: '3770AA015roa.jpg' },
-  { file: '3770AA036-2roa.jpg' },
-  { file: '3771AA013Aroa.jpg' },
+  { file: '3793AA023roa.jpg', year: 2025 },
+  { file: '3793AA024roa.jpg', year: 2025 },
+  { file: '3793AA025roa.jpg', year: 2025 },
+  { file: '3770AA004roa.jpg', place: 'Utah', year: 2025 },
+  { file: '3770AA006roa.jpg', place: 'Utah', year: 2025 },
+  { file: '3770AA015roa.jpg', place: 'Utah', year: 2025 },
+  { file: '3770AA036-2roa.jpg', year: 2025 },
+  { file: '3771AA013Aroa.jpg', place: 'Utah', year: 2025 },
   { file: '000112080001roa.jpg' },
   { file: '000112080003roa.jpg' },
-  { file: '000112080006roa.jpg' },
-  { file: '000112080007roa.jpg' },
-  { file: '000112080009roa.jpg' },
+  { file: '000112080006roa.jpg', place: 'Minnesota', year: 2025 },
+  { file: '000112080007roa.jpg', place: 'Ohio', year: 2025 },
+  { file: '000112080009roa.jpg', place: 'Illinois', year: 2025 },
 
   { section: 'Vietnam' },
-  { file: 'hochiminhvie.jpg' },
-  { file: '000040vie.jpg' },
-  { file: '000041vie.jpg' },
-  { file: '000043vie.jpg' },
-  { file: '000044vie.jpg' },
-  { file: '000045vie.jpg' },
-  { file: '000051vie.jpg' },
-  { file: '000054vie.jpg' },
-  { file: '000060vie.jpg' },
-  { file: '000064vie.jpg' },
-  { file: '000065vie.jpg' },
-  { file: '000066vie.jpg' },
-  { file: '000068vie.jpg' },
-  { file: '69vie.jpg' },
-  { file: 'DSCN3822vie.jpg' },
+  { file: 'hochiminhvie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000040vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000041vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000043vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000044vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000045vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000051vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000054vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000060vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000064vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000065vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000066vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '000068vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: '69vie.jpg', place: 'Vietnam', year: 2025 },
+  { file: 'DSCN3822vie.jpg', place: 'Vietnam', year: 2025 },
 
   { break: true },
 
-  { file: '000259350008oth.jpg' },
-  { file: 'florida.jpg' },
-  { file: 'massachusetts.jpg' },
-  { file: 'massachusetts2.jpg' },
-  { file: 'newhampshire.jpg' },
-  { file: 'newhampshire2.jpg' },
-  { file: 'newhampshire3.jpg' },
-  { file: 'R0000912.jpg' },
-  { file: 'R0000971.jpg' },
-  { file: '000052780010.jpg' },
-  { file: '000052780018.jpg' },
-  { file: '000056460015.jpg' },
-  { file: '000112080013.jpg' },
-  { file: '000112080015.jpg' },
-  { file: '3771AA003A.jpg' },
-  { file: '3771AA007A.jpg' },
-  { file: '3771AA012A.jpg' },
-  { file: 'GO5107008727-R1-023-10.jpg' },
-  { file: 'IMG_7453.jpg' },
-  { file: 'IMG_8529.jpg' },
+  { file: '000259350008oth.jpg', place: 'Massachusetts', year: 2026 },
+  { file: 'florida.jpg', place: 'Florida', year: 2024 },
+  { file: 'massachusetts.jpg', place: 'Massachusetts', year: 2024 },
+  { file: 'massachusetts2.jpg', place: 'Massachusetts', year: 2023 },
+  { file: 'newhampshire.jpg', place: 'New Hampshire', year: 2024 },
+  { file: 'newhampshire2.jpg', place: 'Massachusetts', year: 2023 },
+  { file: 'newhampshire3.jpg', place: 'New Hampshire', year: 2023 },
+  { file: 'R0000912.jpg', place: 'New Hampshire', year: 2026 },
+  { file: 'R0000971.jpg', place: 'New Jersey', year: 2026 },
+  { file: '000052780010.jpg', place: 'New York', year: 2026 },
+  { file: '000052780018.jpg', place: 'Massachusetts', year: 2026 },
+  { file: '000056460015.jpg', place: 'Massachusetts', year: 2023 },
+  { file: '000112080013.jpg', place: 'New Hampshire', year: 2025 },
+  { file: '000112080015.jpg', place: 'New Hampshire', year: 2025 },
+  { file: '3771AA003A.jpg', place: 'New Hampshire', year: 2025 },
+  { file: '3771AA007A.jpg', place: 'New Hampshire', year: 2025 },
+  { file: '3771AA012A.jpg', place: 'Massachusetts', year: 2024 },
+  { file: 'GO5107008727-R1-023-10.jpg', place: 'Massachusetts', year: 2024 },
+  { file: 'IMG_7453.jpg', place: 'Florida', year: 2024 },
+  { file: 'IMG_8529.jpg', place: 'Massachusetts', year: 2020 },
 ];
 
 // Flat list of all photo filenames (for category filtering)
@@ -104,6 +104,8 @@ const PHOTOS = GALLERY.filter(item => item.file).map(item => item.file);
 let galleryItems = [];
 let currentIndex = 0;
 let zoom = 1;
+let panX = 0;
+let panY = 0;
 let fitWidth = 0;
 let fitHeight = 0;
 const MIN_ZOOM = 1;
@@ -137,7 +139,7 @@ function bindGallery(container) {
     const lightbox = document.getElementById('lightbox');
     if (lightbox?.style.display !== 'flex') return;
     if (e.key === 'Escape') {
-      if (zoom > 1.01) setZoom(1, true);
+      if (zoom > 1.01) setZoom(1);
       else closeLightbox();
       return;
     }
@@ -156,17 +158,46 @@ function shuffle(array) {
   return items;
 }
 
+function photoLabel(item) {
+  if (!item) return '';
+  const place = (item.place || '').trim();
+  const year = item.year ? String(item.year) : '';
+  if (place && year) return `${place} · ${year}`;
+  return place || year;
+}
+
 function appendPhoto(photoGrid, filename) {
-  const src = `photos/${filename}`;
+  const src = `photos/${filename}?v=2`;
   const galleryItem = GALLERY.find((g) => g.file === filename);
-  const caption = galleryItem?.caption;
+  const label = photoLabel(galleryItem);
   const button = document.createElement('button');
   button.className = 'photo-thumb';
   button.type = 'button';
   button.dataset.src = src;
-  if (caption) button.dataset.caption = caption;
-  // eager: CSS multi-column + loading=lazy often skips images off-screen in other columns
-  button.innerHTML = `<img src="${src}" alt="" loading="eager" decoding="async">${caption ? `<span class="photo-caption">${caption}</span>` : ''}`;
+  if (label) button.dataset.label = label;
+  const image = document.createElement('img');
+  image.src = src;
+  image.alt = label;
+  image.loading = 'eager';
+  image.decoding = 'async';
+  button.appendChild(image);
+  if (galleryItem?.place || galleryItem?.year) {
+    const meta = document.createElement('span');
+    meta.className = 'photo-meta';
+    if (galleryItem.place) {
+      const place = document.createElement('span');
+      place.className = 'photo-meta__place';
+      place.textContent = galleryItem.place;
+      meta.appendChild(place);
+    }
+    if (galleryItem.year) {
+      const year = document.createElement('span');
+      year.className = 'photo-meta__year';
+      year.textContent = String(galleryItem.year);
+      meta.appendChild(year);
+    }
+    button.appendChild(meta);
+  }
   photoGrid.appendChild(button);
 }
 
@@ -212,90 +243,104 @@ function getLightboxEls() {
   };
 }
 
+function ensureLightboxChrome() {
+  const { lightbox } = getLightboxEls();
+  if (!lightbox || lightbox.querySelector('.lightbox-caption')) return;
+  const caption = document.createElement('p');
+  caption.className = 'lightbox-caption';
+  caption.hidden = true;
+  lightbox.appendChild(caption);
+}
+
+function setLightboxCaption(text) {
+  const caption = document.querySelector('.lightbox-caption');
+  if (!caption) return;
+  caption.textContent = text || '';
+  caption.hidden = !text;
+}
+
 function measureFitSize() {
   const { img, stage } = getLightboxEls();
   if (!img || !stage || !img.naturalWidth) return;
 
-  const pad = 32;
-  const maxW = Math.max(stage.clientWidth - pad, 100);
-  const maxH = Math.max(stage.clientHeight - pad, 100);
+  const maxW = Math.max(stage.clientWidth - 48, 100);
+  const maxH = Math.max(stage.clientHeight - 48, 100);
   const scale = Math.min(maxW / img.naturalWidth, maxH / img.naturalHeight, 1);
   fitWidth = img.naturalWidth * scale;
   fitHeight = img.naturalHeight * scale;
 }
 
-function applyZoom(animate = false) {
-  const { img, stage, lightbox } = getLightboxEls();
-  if (!img || !stage || !lightbox || !fitWidth) return;
-
-  const width = fitWidth * zoom;
-  const height = fitHeight * zoom;
-
-  img.classList.toggle('is-animating', animate);
-  img.style.width = `${width}px`;
-  img.style.height = `${height}px`;
-  lightbox.classList.toggle('is-zoomed', zoom > 1.01);
-
-  // Keep the image centered when it fits; allow scroll when larger
-  if (width <= stage.clientWidth && height <= stage.clientHeight) {
-    stage.scrollLeft = 0;
-    stage.scrollTop = 0;
+function clampPan() {
+  if (zoom <= 1.01 || !fitWidth) {
+    panX = 0;
+    panY = 0;
+    return;
   }
+  const maxX = Math.max(0, (fitWidth * zoom - fitWidth) / 2);
+  const maxY = Math.max(0, (fitHeight * zoom - fitHeight) / 2);
+  panX = Math.max(-maxX, Math.min(maxX, panX));
+  panY = Math.max(-maxY, Math.min(maxY, panY));
 }
 
-function setZoom(nextZoom, animate = false, anchorX, anchorY) {
-  const { img, stage } = getLightboxEls();
-  if (!img || !stage || !fitWidth) return;
+function applyZoom() {
+  const { img, lightbox } = getLightboxEls();
+  if (!img || !lightbox || !fitWidth) return;
+  clampPan();
+  img.style.width = `${fitWidth}px`;
+  img.style.height = `${fitHeight}px`;
+  img.style.transform = zoom <= 1.01
+    ? ''
+    : `translate(${panX}px, ${panY}px) scale(${zoom})`;
+  lightbox.classList.toggle('is-zoomed', zoom > 1.01);
+}
 
-  const prevZoom = zoom;
-  zoom = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextZoom));
+function setZoom(nextZoom, anchorX, anchorY) {
+  const { stage } = getLightboxEls();
+  if (!stage || !fitWidth) return;
 
-  // Point under cursor/finger stays put while zooming
-  let relX = 0.5;
-  let relY = 0.5;
-  if (anchorX != null && anchorY != null && img.offsetWidth) {
+  const prev = zoom;
+  const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextZoom));
+  if (anchorX != null && anchorY != null && prev > 0) {
     const rect = stage.getBoundingClientRect();
-    relX = (stage.scrollLeft + (anchorX - rect.left)) / Math.max(img.offsetWidth, 1);
-    relY = (stage.scrollTop + (anchorY - rect.top)) / Math.max(img.offsetHeight, 1);
+    const cx = anchorX - (rect.left + rect.width / 2);
+    const cy = anchorY - (rect.top + rect.height / 2);
+    const ratio = next / prev;
+    panX = cx - (cx - panX) * ratio;
+    panY = cy - (cy - panY) * ratio;
   }
-
-  applyZoom(animate);
-
-  if (zoom > 1.01) {
-    const rect = stage.getBoundingClientRect();
-    const viewX = anchorX != null ? anchorX - rect.left : stage.clientWidth / 2;
-    const viewY = anchorY != null ? anchorY - rect.top : stage.clientHeight / 2;
-    stage.scrollLeft = relX * img.offsetWidth - viewX;
-    stage.scrollTop = relY * img.offsetHeight - viewY;
-  } else {
-    stage.scrollLeft = 0;
-    stage.scrollTop = 0;
+  zoom = next;
+  if (zoom <= 1.01) {
+    panX = 0;
+    panY = 0;
   }
-
-  void prevZoom;
+  applyZoom();
 }
 
 function openLightbox(imageSrc, index = 0) {
   const { lightbox, img, stage } = getLightboxEls();
   if (!lightbox || !img || !stage) return;
 
+  ensureLightboxChrome();
   currentIndex = index;
   zoom = 1;
+  panX = 0;
+  panY = 0;
   fitWidth = 0;
   fitHeight = 0;
   img.style.width = '';
   img.style.height = '';
-  img.classList.remove('is-animating');
-  stage.scrollLeft = 0;
-  stage.scrollTop = 0;
+  img.style.transform = '';
+  stage.classList.remove('is-dragging');
 
   const onLoad = () => {
     measureFitSize();
-    applyZoom(false);
+    applyZoom();
   };
 
   img.onload = onLoad;
   img.src = imageSrc;
+  img.alt = galleryItems[index]?.dataset.label || '';
+  setLightboxCaption(img.alt);
   lightbox.style.display = 'flex';
   document.body.style.overflow = 'hidden';
 
@@ -306,12 +351,16 @@ function closeLightbox() {
   const { lightbox, img } = getLightboxEls();
   if (!lightbox) return;
   zoom = 1;
+  panX = 0;
+  panY = 0;
   if (img) {
     img.onload = null;
     img.style.width = '';
     img.style.height = '';
+    img.style.transform = '';
   }
   lightbox.classList.remove('is-zoomed');
+  setLightboxCaption('');
   lightbox.style.display = 'none';
   document.body.style.overflow = '';
 }
@@ -326,59 +375,70 @@ function bindLightboxControls() {
   const { lightbox, img, stage } = getLightboxEls();
   if (!lightbox || !img || !stage || lightbox.dataset.zoomBound) return;
   lightbox.dataset.zoomBound = '1';
+  ensureLightboxChrome();
 
   lightbox.addEventListener('wheel', (e) => {
     if (lightbox.style.display !== 'flex') return;
     e.preventDefault();
-    e.stopPropagation();
-    const factor = Math.exp(-e.deltaY * 0.0018);
-    setZoom(zoom * factor, false, e.clientX, e.clientY);
+    const factor = Math.exp(-e.deltaY * 0.0015);
+    setZoom(zoom * factor, e.clientX, e.clientY);
   }, { passive: false });
 
+  let lastTouchZoom = 0;
+
   img.addEventListener('dblclick', (e) => {
+    if (Date.now() - lastTouchZoom < 500) return;
     e.preventDefault();
     e.stopPropagation();
-    if (zoom > 1.05) setZoom(1, true);
-    else setZoom(2.5, true, e.clientX, e.clientY);
+    if (zoom > 1.05) setZoom(1);
+    else setZoom(2.5, e.clientX, e.clientY);
   });
 
-  // Click-drag to scroll/pan when zoomed (in addition to native scrollbars)
   let dragging = false;
   let moved = false;
   let startX = 0;
   let startY = 0;
-  let startLeft = 0;
-  let startTop = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+  const pointers = new Set();
 
   stage.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('.close-lightbox')) return;
+    pointers.add(e.pointerId);
+    if (pointers.size > 1) {
+      dragging = false;
+      stage.classList.remove('is-dragging');
+      return;
+    }
     if (zoom <= 1.01 || e.button !== 0) return;
     dragging = true;
     moved = false;
     startX = e.clientX;
     startY = e.clientY;
-    startLeft = stage.scrollLeft;
-    startTop = stage.scrollTop;
+    startPanX = panX;
+    startPanY = panY;
     stage.classList.add('is-dragging');
     stage.setPointerCapture(e.pointerId);
   });
 
   stage.addEventListener('pointermove', (e) => {
-    if (!dragging) return;
+    if (!dragging || pointers.size > 1) return;
     const dx = e.clientX - startX;
     const dy = e.clientY - startY;
     if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-    stage.scrollLeft = startLeft - dx;
-    stage.scrollTop = startTop - dy;
+    panX = startPanX + dx;
+    panY = startPanY + dy;
+    applyZoom();
   });
 
-  const endDrag = () => {
+  const endDrag = (e) => {
+    if (e?.pointerId != null) pointers.delete(e.pointerId);
     dragging = false;
     stage.classList.remove('is-dragging');
   };
   stage.addEventListener('pointerup', endDrag);
   stage.addEventListener('pointercancel', endDrag);
 
-  // Prevent accidental close when finishing a drag on the backdrop path
   img.addEventListener('click', (e) => {
     if (moved) {
       e.preventDefault();
@@ -389,12 +449,16 @@ function bindLightboxControls() {
 
   let pinchDist = 0;
   let pinchZoom = 1;
+  let lastTap = 0;
+  let lastTapX = 0;
+  let lastTapY = 0;
 
   stage.addEventListener('touchstart', (e) => {
     if (e.touches.length === 2) {
       const [a, b] = e.touches;
       pinchDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
       pinchZoom = zoom;
+      lastTap = 0;
     }
   }, { passive: true });
 
@@ -405,13 +469,30 @@ function bindLightboxControls() {
     const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
     const midX = (a.clientX + b.clientX) / 2;
     const midY = (a.clientY + b.clientY) / 2;
-    setZoom(pinchZoom * (dist / pinchDist), false, midX, midY);
+    setZoom(pinchZoom * (dist / pinchDist), midX, midY);
   }, { passive: false });
+
+  stage.addEventListener('touchend', (e) => {
+    if (e.touches.length < 2) pinchDist = 0;
+    if (e.touches.length !== 0 || e.changedTouches.length !== 1) return;
+    const t = e.changedTouches[0];
+    const now = Date.now();
+    const closeEnough = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 28;
+    if (lastTap && now - lastTap < 280 && closeEnough) {
+      lastTouchZoom = now;
+      lastTap = 0;
+      if (zoom > 1.05) setZoom(1);
+      else setZoom(2.5, t.clientX, t.clientY);
+    } else {
+      lastTap = now;
+      lastTapX = t.clientX;
+      lastTapY = t.clientY;
+    }
+  });
 
   window.addEventListener('resize', () => {
     if (lightbox.style.display !== 'flex') return;
-    const oldZoom = zoom;
     measureFitSize();
-    setZoom(oldZoom, false);
+    applyZoom();
   });
 }
