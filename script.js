@@ -3,6 +3,10 @@
 // { file, place, year } — place is the state, or the country when it isn't in the US
 // Shown as "New York, 2026". Leave place and year off until labeled.
 const NEWEST = [
+  'cops-rocksoth.jpg',         // cops on rocks / hikers
+  'chairs-skateparkoth.jpg',   // green chairs by skatepark
+  'guitar-pondoth.jpg',        // guitar by the pond
+  'campfireoth.jpg',           // night campfire
   'mower-gapoth.jpg',         // red mower / graffiti
   'tow-truck-angolaoth.jpg',  // yellow tow truck, Angola NY
   'skatepark-fireoth.jpg',    // night skatepark fire
@@ -84,6 +88,10 @@ const GALLERY = [
 
   { break: true },
 
+  { file: 'cops-rocksoth.jpg', place: 'Massachusetts', year: 2023 },
+  { file: 'chairs-skateparkoth.jpg', place: 'Massachusetts', year: 2025 },
+  { file: 'guitar-pondoth.jpg', place: 'Massachusetts', year: 2024 },
+  { file: 'campfireoth.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'mower-gapoth.jpg', place: 'Florida', year: 2023 },
   { file: 'tow-truck-angolaoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'skatepark-fireoth.jpg', place: 'Illinois', year: 2023 },
