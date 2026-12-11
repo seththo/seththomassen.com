@@ -6,8 +6,8 @@ const NEWEST = [
   'mower-gapoth.jpg',         // red mower / graffiti
   'tow-truck-angolaoth.jpg',  // yellow tow truck, Angola NY
   'skatepark-fireoth.jpg',    // night skatepark fire
-  'manhattan-lototh.jpg',     // skyline from vacant lot
-  'graffiti-tunnelnyc.jpg',   // person in graffiti tunnel
+  'manhattan-lotnyc.jpg',     // skyline from vacant lot
+  'graffiti-tunneloth.jpg',   // person in graffiti tunnel
   'rooftop-parknyc.jpg',      // rooftop overlooking park skyline
   '000098000008nyc.jpg',  // Manhattan skyline through fence
   '000098000005nyc.jpg',  // Verrazzano bridge / shoreline
@@ -24,7 +24,7 @@ const FEATURED = [
 
 const GALLERY = [
   { section: 'New York City' },
-  { file: 'graffiti-tunnelnyc.jpg', place: 'New York', year: 2024 },
+  { file: 'manhattan-lotnyc.jpg', place: 'New York', year: 2026 },
   { file: 'rooftop-parknyc.jpg', place: 'New York', year: 2024 },
   { file: '000098000008nyc.jpg', place: 'New York', year: 2026 },
   { file: '000098000005nyc.jpg', place: 'New York', year: 2026 },
@@ -87,7 +87,7 @@ const GALLERY = [
   { file: 'mower-gapoth.jpg', place: 'Florida', year: 2023 },
   { file: 'tow-truck-angolaoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'skatepark-fireoth.jpg', place: 'Illinois', year: 2023 },
-  { file: 'manhattan-lototh.jpg', place: 'Massachusetts', year: 2024 },
+  { file: 'graffiti-tunneloth.jpg', place: 'Massachusetts', year: 2023 },
   { file: '000259350008oth.jpg', place: 'Massachusetts', year: 2026 },
   { file: 'florida.jpg', place: 'Florida', year: 2024 },
   { file: 'massachusetts.jpg', place: 'Massachusetts', year: 2024 },
