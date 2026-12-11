@@ -383,13 +383,14 @@ a {
   justify-content: flex-start;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.25rem 0.4rem;
+  gap: 0;
   margin-top: 0.2rem;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.625rem;
   font-weight: 400;
   line-height: 1.25;
-  letter-spacing: 0.01em;
-  color: #b0b0b0;
+  letter-spacing: 0;
+  color: #000;
 }
 
 .photo-meta__place {
@@ -402,9 +403,7 @@ a {
 }
 
 .photo-meta__place + .photo-meta__year::before {
-  content: "·";
-  margin-right: 0.4rem;
-  color: #c4c4c4;
+  content: ", ";
 }
 
 .photo-thumb {
@@ -495,11 +494,12 @@ a {
   z-index: 2011;
   margin: 0;
   text-align: center;
+  font-family: Arial, Helvetica, sans-serif;
   font-size: 0.6875rem;
   font-weight: 400;
   line-height: 1.35;
-  letter-spacing: 0.02em;
-  color: #b0b0b0;
+  letter-spacing: 0;
+  color: #000;
   pointer-events: none;
 }
 

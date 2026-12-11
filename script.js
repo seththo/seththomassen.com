@@ -1,7 +1,7 @@
 // Gallery structure for "all" view
 // { section: 'Title' } for section headers
 // { file, place, year } — place is the state, or the country when it isn't in the US
-// Shown as "New York · 2026". Leave place and year off until labeled.
+// Shown as "New York, 2026". Leave place and year off until labeled.
 const NEWEST = [
   '000098000008nyc.jpg',  // Manhattan skyline through fence
   '000098000005nyc.jpg',  // Verrazzano bridge / shoreline
@@ -162,7 +162,7 @@ function photoLabel(item) {
   if (!item) return '';
   const place = (item.place || '').trim();
   const year = item.year ? String(item.year) : '';
-  if (place && year) return `${place} · ${year}`;
+  if (place && year) return `${place}, ${year}`;
   return place || year;
 }
 
