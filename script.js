@@ -3,6 +3,12 @@
 // { file, place, year } — place is the state, or the country when it isn't in the US
 // Shown as "New York, 2026". Leave place and year off until labeled.
 const NEWEST = [
+  'mower-gapoth.jpg',         // red mower / graffiti
+  'tow-truck-angolaoth.jpg',  // yellow tow truck, Angola NY
+  'skatepark-firenyc.jpg',    // night skatepark fire
+  'manhattan-lotnyc.jpg',     // skyline from vacant lot
+  'graffiti-tunnelnyc.jpg',   // person in graffiti tunnel
+  'rooftop-parknyc.jpg',      // rooftop overlooking park skyline
   '000098000008nyc.jpg',  // Manhattan skyline through fence
   '000098000005nyc.jpg',  // Verrazzano bridge / shoreline
   '000118940023nyc.jpg',  // subway police
@@ -18,6 +24,10 @@ const FEATURED = [
 
 const GALLERY = [
   { section: 'New York City' },
+  { file: 'skatepark-firenyc.jpg', place: 'New York', year: 2026 },
+  { file: 'manhattan-lotnyc.jpg', place: 'New York', year: 2026 },
+  { file: 'graffiti-tunnelnyc.jpg', place: 'New York', year: 2026 },
+  { file: 'rooftop-parknyc.jpg', place: 'New York', year: 2026 },
   { file: '000098000008nyc.jpg', place: 'New York', year: 2026 },
   { file: '000098000005nyc.jpg', place: 'New York', year: 2026 },
   { file: '000118940023nyc.jpg', place: 'New York', year: 2026 },
@@ -76,6 +86,8 @@ const GALLERY = [
 
   { break: true },
 
+  { file: 'mower-gapoth.jpg', place: 'New York', year: 2026 },
+  { file: 'tow-truck-angolaoth.jpg', place: 'New York', year: 2026 },
   { file: '000259350008oth.jpg', place: 'Massachusetts', year: 2026 },
   { file: 'florida.jpg', place: 'Florida', year: 2024 },
   { file: 'massachusetts.jpg', place: 'Massachusetts', year: 2024 },
