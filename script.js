@@ -2,30 +2,6 @@
 // { section: 'Title' } for section headers
 // { file, place, year } — place is the state, or the country when it isn't in the US
 // Shown as "New York, 2026". Leave place and year off until labeled.
-const NEWEST = [
-  'cops-rocksoth.jpg',         // cops on rocks / hikers
-  'chairs-skateparkoth.jpg',   // green chairs by skatepark
-  'guitar-pondoth.jpg',        // guitar by the pond
-  'campfireoth.jpg',           // night campfire
-  'mower-gapoth.jpg',         // red mower / graffiti
-  'tow-truck-angolaoth.jpg',  // yellow tow truck, Angola NY
-  'skatepark-fireoth.jpg',    // night skatepark fire
-  'manhattan-lotnyc.jpg',     // skyline from vacant lot
-  'graffiti-tunneloth.jpg',   // person in graffiti tunnel
-  'rooftop-parknyc.jpg',      // rooftop overlooking park skyline
-  '000098000008nyc.jpg',  // Manhattan skyline through fence
-  '000098000005nyc.jpg',  // Verrazzano bridge / shoreline
-  '000118940023nyc.jpg',  // subway police
-  '3771AA011Aroa.jpg',    // train tracks
-  '000112080011roa.jpg',  // car at night
-];
-
-// Keep these near the top after NEWEST (not lost in the shuffle)
-const FEATURED = [
-  'R0000971.jpg',         // deer
-  'R0000912.jpg',
-];
-
 const GALLERY = [
   { section: 'New York City' },
   { file: 'manhattan-lotnyc.jpg', place: 'New York', year: 2026 },
@@ -243,16 +219,8 @@ function getPhotos(category) {
 
 function buildGallery(photoGrid, category) {
   photoGrid.innerHTML = '';
-
-  if (category === 'all') {
-    // First 5: latest PR photos, then featured (e.g. deer), then shuffle the rest once
-    const pinned = new Set([...NEWEST, ...FEATURED]);
-    const rest = shuffle(PHOTOS.filter((file) => !pinned.has(file)));
-    const order = [...NEWEST, ...FEATURED.filter((f) => PHOTOS.includes(f)), ...rest];
-    order.forEach((file) => appendPhoto(photoGrid, file));
-  } else {
-    getPhotos(category).forEach((filename) => appendPhoto(photoGrid, filename));
-  }
+  // Fresh random order on every page load / refresh
+  shuffle(getPhotos(category)).forEach((filename) => appendPhoto(photoGrid, filename));
 }
 
 function getLightboxEls() {
