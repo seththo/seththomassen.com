@@ -24,10 +24,10 @@ const FEATURED = [
 
 const GALLERY = [
   { section: 'New York City' },
-  { file: 'skatepark-firenyc.jpg', place: 'New York', year: 2026 },
-  { file: 'manhattan-lotnyc.jpg', place: 'New York', year: 2026 },
-  { file: 'graffiti-tunnelnyc.jpg', place: 'New York', year: 2026 },
-  { file: 'rooftop-parknyc.jpg', place: 'New York', year: 2026 },
+  { file: 'skatepark-firenyc.jpg' },
+  { file: 'manhattan-lotnyc.jpg' },
+  { file: 'graffiti-tunnelnyc.jpg' },
+  { file: 'rooftop-parknyc.jpg' },
   { file: '000098000008nyc.jpg', place: 'New York', year: 2026 },
   { file: '000098000005nyc.jpg', place: 'New York', year: 2026 },
   { file: '000118940023nyc.jpg', place: 'New York', year: 2026 },
@@ -86,8 +86,8 @@ const GALLERY = [
 
   { break: true },
 
-  { file: 'mower-gapoth.jpg', place: 'New York', year: 2026 },
-  { file: 'tow-truck-angolaoth.jpg', place: 'New York', year: 2026 },
+  { file: 'mower-gapoth.jpg' },
+  { file: 'tow-truck-angolaoth.jpg' },
   { file: '000259350008oth.jpg', place: 'Massachusetts', year: 2026 },
   { file: 'florida.jpg', place: 'Florida', year: 2024 },
   { file: 'massachusetts.jpg', place: 'Massachusetts', year: 2024 },
