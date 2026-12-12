@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Seth - Swampfest</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="style.css?v=97" />
+  <link rel="preload" as="image" href="horse-sprite.webp?v=1" />
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7XEY9VPQ5F"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7XEY9VPQ5F');
+  </script>
+</head>
+<body>
+  <div class="horse-run" aria-hidden="true">
+    <div class="horse-run__pack">
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+      <span class="horse-run__img"><span class="horse-run__sprite"></span></span>
+    </div>
+  </div>
+  <div class="layout">
+    <aside class="sidebar">
+      <h1 class="sidebar-name"><a href="index.html">Seth</a></h1>
+      <nav class="sidebar-nav" aria-label="Main">
+        <a href="photos.html" class="sidebar-link is-active"><p>photos</p></a>
+        <div class="sidebar-subnav" aria-label="Photo categories">
+          <a href="photos-roadtrip.html" class="sidebar-sublink">roadtrip</a>
+          <a href="photos-nyc.html" class="sidebar-sublink">nyc</a>
+          <a href="photos-vietnam.html" class="sidebar-sublink">vietnam</a>
+          <a href="photos-swampfest.html" class="sidebar-sublink is-active">swampfest</a>
+        </div>
+        <a href="photos-other.html" class="sidebar-link"><p>other</p></a>
+        <a href="about.html" class="sidebar-link"><p>about</p></a>
+      </nav>
+    </aside>
+
+    <main class="main-content main-content--photos">
+      <div class="photo-grid" data-category="swampfest"></div>
+    </main>
+  </div>
+
+  <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="close-lightbox" type="button" onclick="closeLightbox()">&times;</button>
+      <div class="lightbox-stage">
+        <img id="lightbox-image" src="" alt="">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=144"></script>
+</body>
+</html>

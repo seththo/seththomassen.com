@@ -65,19 +65,19 @@ const GALLERY = [
   { break: true },
 
   { file: 'car-crash-commonwealthoth.jpg', place: 'Massachusetts', year: 2023 },
-  { file: 'bonfire-crowdoth.jpg', place: 'Florida', year: 2024 },
-  { file: 'mud-railoth.jpg', place: 'Florida', year: 2024 },
+  { file: 'swampfest/bonfire-crowdoth.jpg', place: 'Florida', year: 2024 },
+  { file: 'swampfest/mud-railoth.jpg', place: 'Florida', year: 2024 },
   { file: 'hottuboth.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'cops-rocksoth.jpg', place: 'Massachusetts', year: 2023 },
   { file: 'chairs-skateparkoth.jpg', place: 'Massachusetts', year: 2025 },
   { file: 'guitar-pondoth.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'campfireoth.jpg', place: 'Massachusetts', year: 2024 },
-  { file: 'mower-gapoth.jpg', place: 'Florida', year: 2024 },
+  { file: 'swampfest/mower-gapoth.jpg', place: 'Florida', year: 2024 },
   { file: 'tow-truck-angolaoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'skatepark-fireoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'graffiti-tunneloth.jpg', place: 'Massachusetts', year: 2023 },
   { file: '000259350008oth.jpg', place: 'Massachusetts', year: 2026 },
-  { file: 'florida.jpg', place: 'Florida', year: 2024 },
+  { file: 'swampfest/florida.jpg', place: 'Florida', year: 2024 },
   { file: 'massachusetts.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'massachusetts2.jpg', place: 'Massachusetts', year: 2023 },
   { file: 'newhampshire.jpg', place: 'New Hampshire', year: 2024 },
@@ -94,7 +94,7 @@ const GALLERY = [
   { file: '3771AA007A.jpg', place: 'New Hampshire', year: 2025 },
   { file: '3771AA012A.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'GO5107008727-R1-023-10.jpg', place: 'Massachusetts', year: 2024 },
-  { file: 'IMG_7453.jpg', place: 'Florida', year: 2024 },
+  { file: 'swampfest/IMG_7453.jpg', place: 'Florida', year: 2024 },
   { file: 'IMG_8529.jpg', place: 'Massachusetts', year: 2020 },
 ];
 
@@ -201,22 +201,31 @@ function appendPhoto(photoGrid, filename) {
   photoGrid.appendChild(button);
 }
 
+function photoName(file) {
+  return file.split('/').pop();
+}
+
 function getPhotos(category) {
   if (category === 'vietnam') {
-    return PHOTOS.filter((file) => /vie\.(jpe?g|png|webp)$/i.test(file));
+    return PHOTOS.filter((file) => /vie\.(jpe?g|png|webp)$/i.test(photoName(file)));
   }
   if (category === 'roadtrip') {
-    return PHOTOS.filter((file) => /roa\.(jpe?g|png|webp)$/i.test(file));
+    return PHOTOS.filter((file) => /roa\.(jpe?g|png|webp)$/i.test(photoName(file)));
   }
   if (category === 'nyc') {
-    return PHOTOS.filter((file) => /nyc\.(jpe?g|png|webp)$/i.test(file));
+    return PHOTOS.filter((file) => /nyc\.(jpe?g|png|webp)$/i.test(photoName(file)));
   }
   if (category === 'other') {
-    // tagged oth + uncategorized (no nyc/roa/vie/oth suffix)
-    return PHOTOS.filter((file) =>
-      /oth\.(jpe?g|png|webp)$/i.test(file) ||
-      !/(nyc|roa|vie|oth)\.(jpe?g|png|webp)$/i.test(file)
-    );
+    // tagged oth + uncategorized (no nyc/roa/vie/oth suffix); swampfest has its own page
+    return PHOTOS.filter((file) => {
+      if (file.startsWith('swampfest/')) return false;
+      const name = photoName(file);
+      return /oth\.(jpe?g|png|webp)$/i.test(name) ||
+        !/(nyc|roa|vie|oth)\.(jpe?g|png|webp)$/i.test(name);
+    });
+  }
+  if (category === 'swampfest') {
+    return PHOTOS.filter((file) => file.startsWith('swampfest/'));
   }
   return [...PHOTOS];
 }
