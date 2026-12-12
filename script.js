@@ -72,7 +72,7 @@ const GALLERY = [
   { file: 'chairs-skateparkoth.jpg', place: 'Massachusetts', year: 2025 },
   { file: 'guitar-pondoth.jpg', place: 'Massachusetts', year: 2024 },
   { file: 'campfireoth.jpg', place: 'Massachusetts', year: 2024 },
-  { file: 'mower-gapoth.jpg', place: 'Florida', year: 2023 },
+  { file: 'mower-gapoth.jpg', place: 'Florida', year: 2024 },
   { file: 'tow-truck-angolaoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'skatepark-fireoth.jpg', place: 'Illinois', year: 2023 },
   { file: 'graffiti-tunneloth.jpg', place: 'Massachusetts', year: 2023 },
