@@ -9,6 +9,7 @@
   --muted: #4b5563;
   --hover-bg: #bbf7d0;
   --active-bg: #86efac;
+  --hover-text: #d2232a;
   --sidebar-width: 9.5rem;
   --sidebar-pad: 0.5rem;
   --horse-run-height: 2.75rem;
@@ -123,11 +124,12 @@ a {
 .sidebar-name a {
   text-decoration: none;
   color: var(--text);
+  transition: color 0.15s ease;
 }
 
 .sidebar-name a:hover,
 .sidebar-name a:focus-visible {
-  color: #374151;
+  color: var(--hover-text);
 }
 
 .sidebar-nav {
@@ -144,11 +146,12 @@ a {
   line-height: 1.5;
   color: var(--text);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .sidebar-link:hover,
 .sidebar-link:focus-visible {
-  background: var(--hover-bg);
+  color: var(--hover-text);
 }
 
 .sidebar-link.is-active {
@@ -185,7 +188,7 @@ a {
 
 .sidebar-photos > summary:hover,
 .sidebar-photos > summary:focus-visible {
-  background: var(--hover-bg);
+  color: var(--hover-text);
 }
 
 .sidebar-photos.is-active > summary,
@@ -207,11 +210,12 @@ a {
   line-height: 1.45;
   color: var(--muted);
   text-decoration: none;
+  transition: color 0.15s ease;
 }
 
 .sidebar-sublink:hover,
 .sidebar-sublink:focus-visible {
-  color: var(--text);
+  color: var(--hover-text);
 }
 
 .sidebar-sublink.is-active {
@@ -271,10 +275,12 @@ a {
 .page-text a {
   text-decoration: underline;
   text-underline-offset: 3px;
+  transition: color 0.15s ease;
 }
 
-.page-text a:hover {
-  color: var(--muted);
+.page-text a:hover,
+.page-text a:focus-visible {
+  color: var(--hover-text);
 }
 
 .page-text--condensed {
@@ -299,11 +305,12 @@ a {
   color: var(--muted);
   text-decoration: none;
   padding: 0.125rem 0.25rem;
+  transition: color 0.15s ease;
 }
 
-.photo-tab:hover {
-  background: var(--hover-bg);
-  color: var(--text);
+.photo-tab:hover,
+.photo-tab:focus-visible {
+  color: var(--hover-text);
 }
 
 .photo-tab.is-active {
