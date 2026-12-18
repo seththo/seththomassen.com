@@ -103,13 +103,10 @@ const PHOTOS = GALLERY.filter(item => item.file).map(item => item.file);
 
 let galleryItems = [];
 let currentIndex = 0;
-let zoom = 1;
-let panX = 0;
-let panY = 0;
 let fitWidth = 0;
 let fitHeight = 0;
-const MIN_ZOOM = 1;
-const MAX_ZOOM = 6;
+let loupeOn = false;
+const LOUPE_ZOOM = 1.5;
 
 function init() {
   const photoGrid = document.querySelector('.photo-grid');
@@ -139,11 +136,10 @@ function bindGallery(container) {
     const lightbox = document.getElementById('lightbox');
     if (lightbox?.style.display !== 'flex') return;
     if (e.key === 'Escape') {
-      if (zoom > 1.01) setZoom(1);
+      if (loupeOn) hideLoupe();
       else closeLightbox();
       return;
     }
-    if (zoom > 1.01) return;
     if (e.key === 'ArrowLeft') navigateLightbox(-1);
     if (e.key === 'ArrowRight') navigateLightbox(1);
   });
@@ -167,7 +163,7 @@ function photoLabel(item) {
 }
 
 function appendPhoto(photoGrid, filename) {
-  const src = `photos/${filename}?v=2`;
+  const src = `photos/${filename}?v=3`;
   const galleryItem = GALLERY.find((g) => g.file === filename);
   const label = photoLabel(galleryItem);
   const button = document.createElement('button');
@@ -241,16 +237,29 @@ function getLightboxEls() {
     lightbox: document.getElementById('lightbox'),
     img: document.getElementById('lightbox-image'),
     stage: document.querySelector('.lightbox-stage'),
+    loupe: document.querySelector('.lightbox-loupe'),
+    loupeView: document.querySelector('.lightbox-loupe__view'),
   };
 }
 
 function ensureLightboxChrome() {
-  const { lightbox } = getLightboxEls();
-  if (!lightbox || lightbox.querySelector('.lightbox-caption')) return;
-  const caption = document.createElement('p');
-  caption.className = 'lightbox-caption';
-  caption.hidden = true;
-  lightbox.appendChild(caption);
+  const { lightbox, stage } = getLightboxEls();
+  if (!lightbox) return;
+  if (stage && !stage.querySelector('.lightbox-loupe')) {
+    const loupe = document.createElement('div');
+    loupe.className = 'lightbox-loupe';
+    loupe.hidden = true;
+    const view = document.createElement('div');
+    view.className = 'lightbox-loupe__view';
+    loupe.appendChild(view);
+    stage.appendChild(loupe);
+  }
+  if (!lightbox.querySelector('.lightbox-caption')) {
+    const caption = document.createElement('p');
+    caption.className = 'lightbox-caption';
+    caption.hidden = true;
+    lightbox.appendChild(caption);
+  }
 }
 
 function setLightboxCaption(text) {
@@ -271,50 +280,47 @@ function measureFitSize() {
   fitHeight = img.naturalHeight * scale;
 }
 
-function clampPan() {
-  if (zoom <= 1.01 || !fitWidth) {
-    panX = 0;
-    panY = 0;
-    return;
-  }
-  const maxX = Math.max(0, (fitWidth * zoom - fitWidth) / 2);
-  const maxY = Math.max(0, (fitHeight * zoom - fitHeight) / 2);
-  panX = Math.max(-maxX, Math.min(maxX, panX));
-  panY = Math.max(-maxY, Math.min(maxY, panY));
-}
-
-function applyZoom() {
-  const { img, lightbox } = getLightboxEls();
-  if (!img || !lightbox || !fitWidth) return;
-  clampPan();
+function applyFit() {
+  const { img } = getLightboxEls();
+  if (!img || !fitWidth) return;
   img.style.width = `${fitWidth}px`;
   img.style.height = `${fitHeight}px`;
-  img.style.transform = zoom <= 1.01
-    ? ''
-    : `translate(${panX}px, ${panY}px) scale(${zoom})`;
-  lightbox.classList.toggle('is-zoomed', zoom > 1.01);
 }
 
-function setZoom(nextZoom, anchorX, anchorY) {
-  const { stage } = getLightboxEls();
-  if (!stage || !fitWidth) return;
+function moveLoupe(clientX, clientY) {
+  const { img, stage, loupe, loupeView } = getLightboxEls();
+  if (!img || !stage || !loupe || !loupeView || !fitWidth) return;
 
-  const prev = zoom;
-  const next = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, nextZoom));
-  if (anchorX != null && anchorY != null && prev > 0) {
-    const rect = stage.getBoundingClientRect();
-    const cx = anchorX - (rect.left + rect.width / 2);
-    const cy = anchorY - (rect.top + rect.height / 2);
-    const ratio = next / prev;
-    panX = cx - (cx - panX) * ratio;
-    panY = cy - (cy - panY) * ratio;
-  }
-  zoom = next;
-  if (zoom <= 1.01) {
-    panX = 0;
-    panY = 0;
-  }
-  applyZoom();
+  const imgRect = img.getBoundingClientRect();
+  const stageRect = stage.getBoundingClientRect();
+  loupe.style.maxWidth = `${imgRect.width}px`;
+  loupe.style.maxHeight = `${imgRect.height}px`;
+  const w = loupe.offsetWidth;
+  const h = loupe.offsetHeight;
+  const x = Math.min(Math.max(clientX - imgRect.left, w / 2), imgRect.width - w / 2);
+  const y = Math.min(Math.max(clientY - imgRect.top, h / 2), imgRect.height - h / 2);
+
+  loupe.style.left = `${imgRect.left - stageRect.left + x - w / 2}px`;
+  loupe.style.top = `${imgRect.top - stageRect.top + y - h / 2}px`;
+  loupeView.style.backgroundSize = `${imgRect.width * LOUPE_ZOOM}px ${imgRect.height * LOUPE_ZOOM}px`;
+  loupeView.style.backgroundPosition = `${w / 2 - x * LOUPE_ZOOM}px ${h / 2 - y * LOUPE_ZOOM}px`;
+}
+
+function showLoupe(clientX, clientY) {
+  const { img, lightbox, loupe, loupeView } = getLightboxEls();
+  if (!img || !lightbox || !loupe || !loupeView) return;
+  loupeOn = true;
+  loupe.hidden = false;
+  lightbox.classList.add('is-loupe');
+  loupeView.style.backgroundImage = `url("${img.currentSrc || img.src}")`;
+  moveLoupe(clientX, clientY);
+}
+
+function hideLoupe() {
+  const { lightbox, loupe } = getLightboxEls();
+  loupeOn = false;
+  if (loupe) loupe.hidden = true;
+  lightbox?.classList.remove('is-loupe');
 }
 
 function openLightbox(imageSrc, index = 0) {
@@ -323,19 +329,16 @@ function openLightbox(imageSrc, index = 0) {
 
   ensureLightboxChrome();
   currentIndex = index;
-  zoom = 1;
-  panX = 0;
-  panY = 0;
   fitWidth = 0;
   fitHeight = 0;
   img.style.width = '';
   img.style.height = '';
   img.style.transform = '';
-  stage.classList.remove('is-dragging');
+  hideLoupe();
 
   const onLoad = () => {
     measureFitSize();
-    applyZoom();
+    applyFit();
   };
 
   img.onload = onLoad;
@@ -351,16 +354,13 @@ function openLightbox(imageSrc, index = 0) {
 function closeLightbox() {
   const { lightbox, img } = getLightboxEls();
   if (!lightbox) return;
-  zoom = 1;
-  panX = 0;
-  panY = 0;
   if (img) {
     img.onload = null;
     img.style.width = '';
     img.style.height = '';
     img.style.transform = '';
   }
-  lightbox.classList.remove('is-zoomed');
+  hideLoupe();
   setLightboxCaption('');
   lightbox.style.display = 'none';
   document.body.style.overflow = '';
@@ -378,122 +378,20 @@ function bindLightboxControls() {
   lightbox.dataset.zoomBound = '1';
   ensureLightboxChrome();
 
-  lightbox.addEventListener('wheel', (e) => {
-    if (lightbox.style.display !== 'flex') return;
-    e.preventDefault();
-    const factor = Math.exp(-e.deltaY * 0.0015);
-    setZoom(zoom * factor, e.clientX, e.clientY);
-  }, { passive: false });
-
-  let lastTouchZoom = 0;
-
-  img.addEventListener('dblclick', (e) => {
-    if (Date.now() - lastTouchZoom < 500) return;
-    e.preventDefault();
-    e.stopPropagation();
-    if (zoom > 1.05) setZoom(1);
-    else setZoom(2.5, e.clientX, e.clientY);
-  });
-
-  let dragging = false;
-  let moved = false;
-  let startX = 0;
-  let startY = 0;
-  let startPanX = 0;
-  let startPanY = 0;
-  const pointers = new Set();
-
-  stage.addEventListener('pointerdown', (e) => {
+  stage.addEventListener('click', (e) => {
     if (e.target.closest('.close-lightbox')) return;
-    pointers.add(e.pointerId);
-    if (pointers.size > 1) {
-      dragging = false;
-      stage.classList.remove('is-dragging');
-      return;
-    }
-    if (zoom <= 1.01 || e.button !== 0) return;
-    dragging = true;
-    moved = false;
-    startX = e.clientX;
-    startY = e.clientY;
-    startPanX = panX;
-    startPanY = panY;
-    stage.classList.add('is-dragging');
-    stage.setPointerCapture(e.pointerId);
+    if (loupeOn) hideLoupe();
+    else if (e.target === img) showLoupe(e.clientX, e.clientY);
   });
 
   stage.addEventListener('pointermove', (e) => {
-    if (!dragging || pointers.size > 1) return;
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
-    if (Math.abs(dx) > 2 || Math.abs(dy) > 2) moved = true;
-    panX = startPanX + dx;
-    panY = startPanY + dy;
-    applyZoom();
-  });
-
-  const endDrag = (e) => {
-    if (e?.pointerId != null) pointers.delete(e.pointerId);
-    dragging = false;
-    stage.classList.remove('is-dragging');
-  };
-  stage.addEventListener('pointerup', endDrag);
-  stage.addEventListener('pointercancel', endDrag);
-
-  img.addEventListener('click', (e) => {
-    if (moved) {
-      e.preventDefault();
-      e.stopPropagation();
-      moved = false;
-    }
-  });
-
-  let pinchDist = 0;
-  let pinchZoom = 1;
-  let lastTap = 0;
-  let lastTapX = 0;
-  let lastTapY = 0;
-
-  stage.addEventListener('touchstart', (e) => {
-    if (e.touches.length === 2) {
-      const [a, b] = e.touches;
-      pinchDist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-      pinchZoom = zoom;
-      lastTap = 0;
-    }
-  }, { passive: true });
-
-  stage.addEventListener('touchmove', (e) => {
-    if (e.touches.length !== 2 || !pinchDist) return;
-    e.preventDefault();
-    const [a, b] = e.touches;
-    const dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY);
-    const midX = (a.clientX + b.clientX) / 2;
-    const midY = (a.clientY + b.clientY) / 2;
-    setZoom(pinchZoom * (dist / pinchDist), midX, midY);
-  }, { passive: false });
-
-  stage.addEventListener('touchend', (e) => {
-    if (e.touches.length < 2) pinchDist = 0;
-    if (e.touches.length !== 0 || e.changedTouches.length !== 1) return;
-    const t = e.changedTouches[0];
-    const now = Date.now();
-    const closeEnough = Math.hypot(t.clientX - lastTapX, t.clientY - lastTapY) < 28;
-    if (lastTap && now - lastTap < 280 && closeEnough) {
-      lastTouchZoom = now;
-      lastTap = 0;
-      if (zoom > 1.05) setZoom(1);
-      else setZoom(2.5, t.clientX, t.clientY);
-    } else {
-      lastTap = now;
-      lastTapX = t.clientX;
-      lastTapY = t.clientY;
-    }
+    if (loupeOn) moveLoupe(e.clientX, e.clientY);
   });
 
   window.addEventListener('resize', () => {
     if (lightbox.style.display !== 'flex') return;
     measureFitSize();
-    applyZoom();
+    applyFit();
+    hideLoupe();
   });
 }

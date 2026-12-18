@@ -8,11 +8,19 @@
   --text: #000;
   --muted: #4b5563;
   --hover-bg: #bbf7d0;
-  --active-bg: #86efac;
-  --hover-text: #d2232a;
-  --sidebar-width: 9.5rem;
+  --active-bg: #93c5fd;
+  --hover-text: #facc15;
+  --sidebar-width: 15rem;
   --sidebar-pad: 0.5rem;
   --horse-run-height: 2.75rem;
+}
+
+@font-face {
+  font-family: "Chopin Script";
+  src: url("fonts/ChopinScript.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
 }
 
 body {
@@ -115,10 +123,11 @@ a {
 }
 
 .sidebar-name {
-  margin: 0 0 1rem;
-  font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.25;
+  margin: 0 0 0.85rem;
+  font-family: "Chopin Script", ui-sans-serif, system-ui, sans-serif;
+  font-size: 5.5rem;
+  font-weight: 400;
+  line-height: 0.95;
 }
 
 .sidebar-name a {
@@ -474,11 +483,6 @@ a {
   justify-content: center;
 }
 
-.lightbox-stage.is-dragging,
-.lightbox-stage.is-dragging #lightbox-image {
-  cursor: grabbing;
-}
-
 #lightbox-image {
   display: block;
   max-width: none;
@@ -489,8 +493,32 @@ a {
   transform-origin: center center;
 }
 
-.lightbox.is-zoomed #lightbox-image {
-  cursor: grab;
+.lightbox.is-loupe #lightbox-image,
+.lightbox.is-loupe .lightbox-stage {
+  cursor: none;
+}
+
+.lightbox-loupe {
+  position: absolute;
+  z-index: 2;
+  width: min(320px, 55vw);
+  height: min(220px, 38vh);
+  border: 1px solid #000;
+  background: #fff;
+  overflow: hidden;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.9);
+}
+
+.lightbox-loupe[hidden] {
+  display: none;
+}
+
+.lightbox-loupe__view {
+  width: 100%;
+  height: 100%;
+  background-repeat: no-repeat;
+  background-color: #fff;
 }
 
 .lightbox-caption {
@@ -511,7 +539,7 @@ a {
 }
 
 .lightbox-caption[hidden],
-.lightbox.is-zoomed .lightbox-caption {
+.lightbox.is-loupe .lightbox-caption {
   display: none;
 }
 
@@ -603,8 +631,9 @@ a {
   }
 
   .sidebar-name {
-    margin: 0 0 0.4rem;
-    font-size: 1.375rem;
+    margin: 0 0 0.45rem;
+    font-size: 4.25rem;
+    line-height: 0.95;
   }
 
   /* Compact top nav: photos · other · about, then subcats */
